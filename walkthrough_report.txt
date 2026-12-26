@@ -1,0 +1,4 @@
+ILLUSTRATIVE WALKTHROUGH REPRODUCTION
+Input: locally defined hours_studied feature; target: passed (0/1).
+Test accuracy: 0.667
+This example is not represented as the exact Sheet 3 walkthrough; the original Sheet 3 material was not supplied.

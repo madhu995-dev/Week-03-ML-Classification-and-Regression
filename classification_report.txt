@@ -1,0 +1,38 @@
+WEEK 3 – CLASSIFICATION RESULTS
+======================================
+Dataset: scikit-learn built-in Wine dataset
+Rows: 178 | Features: 13 | Classes: 3
+Split: 60% train / 20% validation / 20% held-out test (stratified)
+
+Validation comparison (all three required classifiers):
+              Model Validation accuracy
+Logistic Regression              1.0000
+          KNN (k=5)              0.9722
+          SVM (RBF)              0.9722
+
+Focused two-classifier comparison (Logistic Regression vs SVM):
+              Model Validation accuracy
+Logistic Regression              1.0000
+          SVM (RBF)              0.9722
+
+Selected model by validation accuracy: Logistic Regression
+Held-out test accuracy: 0.9722
+
+Held-out test classification report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+Confusion matrix (rows = actual, columns = predicted):
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+
+Observation: Validation scores are used for model selection; the held-out test score is reported only for the selected model.
+Limit: This is a small teaching dataset and does not establish performance in a real deployment.

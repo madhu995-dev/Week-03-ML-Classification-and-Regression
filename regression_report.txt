@@ -1,0 +1,22 @@
+WEEK 3 – REGRESSION RESULTS
+==================================
+Dataset: 30 self-created synthetic numeric rows (fixed random seed=17).
+Rows: 30 | Input feature: one numeric x | Target: numeric y
+Split: 75% development / 25% held-out test (same rows for every model).
+
+Held-out test comparison:
+                           Model     MAE    RMSE      R2
+Polynomial Regression (degree=2)  1.3902  2.1787  0.9989
+               Linear Regression 11.7471 13.4991  0.9566
+           Dummy (mean baseline) 65.0108 78.7897 -0.4798
+
+Interpretation: Regression predicts a continuous number. The Dummy Regressor is a baseline; linear regression fits a straight line; polynomial regression adds an x² term to model curvature.
+
+Boundary and regression testing:
+- Empty input: PASS – handled safely: Input dataset is empty; at least one row is required.
+- Single observation: PASS – prediction=12.00; R² not calculated for one sample.
+- Zero and negative values: PASS – accepted; predictions for -1 and 0 = -1.42, -0.15.
+- Duplicate inputs: PASS – accepted; prediction for x=1 = 2.10.
+
+Observation: Compare MAE/RMSE (lower is better) and R² (closer to 1 is generally better).
+Limit: The synthetic data is intentionally simple and does not represent a real deployment.

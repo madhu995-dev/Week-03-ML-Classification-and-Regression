@@ -1,0 +1,1 @@
+This folder is intentionally separate. The assignment screenshot points to Sheet 3's walkthrough, but Sheet 3 was not included in the uploaded images. The script is a small illustrative local reproduction, not a claim of exact source reproduction. Replace the sample input/code with the actual Sheet 3 material if your instructor requires an exact match.

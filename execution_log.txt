@@ -1,0 +1,107 @@
+### classification_comparison.py
+Return code: 0
+WEEK 3 – CLASSIFICATION RESULTS
+======================================
+Dataset: scikit-learn built-in Wine dataset
+Rows: 178 | Features: 13 | Classes: 3
+Split: 60% train / 20% validation / 20% held-out test (stratified)
+
+Validation comparison (all three required classifiers):
+              Model Validation accuracy
+Logistic Regression              1.0000
+          KNN (k=5)              0.9722
+          SVM (RBF)              0.9722
+
+Focused two-classifier comparison (Logistic Regression vs SVM):
+              Model Validation accuracy
+Logistic Regression              1.0000
+          SVM (RBF)              0.9722
+
+Selected model by validation accuracy: Logistic Regression
+Held-out test accuracy: 0.9722
+
+Held-out test classification report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+Confusion matrix (rows = actual, columns = predicted):
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+
+Observation: Validation scores are used for model selection; the held-out test score is reported only for the selected model.
+Limit: This is a small teaching dataset and does not establish performance in a real deployment.
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+### regression_comparison.py
+Return code: 0
+WEEK 3 – REGRESSION RESULTS
+==================================
+Dataset: 30 self-created synthetic numeric rows (fixed random seed=17).
+Rows: 30 | Input feature: one numeric x | Target: numeric y
+Split: 75% development / 25% held-out test (same rows for every model).
+
+Held-out test comparison:
+                           Model     MAE    RMSE      R2
+Polynomial Regression (degree=2)  1.3902  2.1787  0.9989
+               Linear Regression 11.7471 13.4991  0.9566
+           Dummy (mean baseline) 65.0108 78.7897 -0.4798
+
+Interpretation: Regression predicts a continuous number. The Dummy Regressor is a baseline; linear regression fits a straight line; polynomial regression adds an x² term to model curvature.
+
+Boundary and regression testing:
+- Empty input: PASS – handled safely: Input dataset is empty; at least one row is required.
+- Single observation: PASS – prediction=12.00; R² not calculated for one sample.
+- Zero and negative values: PASS – accepted; predictions for -1 and 0 = -1.42, -0.15.
+- Duplicate inputs: PASS – accepted; prediction for x=1 = 2.10.
+
+Observation: Compare MAE/RMSE (lower is better) and R² (closer to 1 is generally better).
+Limit: The synthetic data is intentionally simple and does not represent a real deployment.
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+### walkthrough_example.py
+Return code: 0
+ILLUSTRATIVE WALKTHROUGH REPRODUCTION
+Input: locally defined hours_studied feature; target: passed (0/1).
+Test accuracy: 0.667
+This example is not represented as the exact Sheet 3 walkthrough; the original Sheet 3 material was not supplied.
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
